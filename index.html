@@ -1,0 +1,619 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healora Pharmacy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         HOMEPAGE
+    ========================== -->
+    <section id="home-page">
+           <div class="brand">
+            Healora<span class="dot">.</span>
+            <span class="light">Pharmacy</span>
+        </div>
+
+        <h1>Welcome to Healora Pharmacy</h1>
+        <p>Ktk sihat kmk happy.</p>
+
+        <div class="portal-container">
+
+            <div class="portal-card">
+                <h2>Customer Portal</h2>
+                <p>Browse our available medicines, add items to your cart and place your order.</p>
+                <button type="button" onclick="openCustomer()">
+                    Shop Now
+                </button>
+            </div>
+
+            <div class="portal-card">
+                <h2>Pharmacy Staff</h2>
+                <p>Access the staff dashboard to manage medicine orders and payments.</p>
+                <button type="button" onclick="openStaff()">
+                    Staff Login
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =========================
+         STAFF LOGIN
+    ========================== -->
+    <section id="login-page" class="hidden">
+
+        <form class="login-box" id="login-form">
+
+            <div class="brand">
+                Healora<span class="dot">.</span>
+                <span class="light">Pharmacy</span>
+            </div>
+
+            <h1>Staff Login</h1>
+            <p class="sub">Please enter your staff details.</p>
+
+            <label for="staff-id">Staff ID</label>
+            <input
+                type="text"
+                id="staff-id"
+                placeholder="Enter your staff ID"
+                required
+            >
+
+            <label for="password">Password</label>
+
+            <div class="password-wrap">
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="eye-btn"
+                    onclick="togglePassword()"
+                    aria-label="Show or hide password"
+                >
+                    <span id="eye-open">👁</span>
+                    <span id="eye-off" class="hidden">🙈</span>
+                </button>
+            </div>
+
+            <div class="error" id="login-error"></div>
+
+            <button type="submit" class="btn-main">
+                Login
+            </button>
+
+            <button
+                type="button"
+                class="back-home-btn"
+                onclick="goHome()"
+                style="width:100%; margin-top:12px;"
+            >
+                ← Back to Dashboard
+            </button>
+
+            <div class="demo">
+                <b>Demo Staff Accounts</b>
+                <p>Staff ID: 2024692522 | Password: marsya</p>
+                <p>Staff ID: 2024662628 | Password: debby</p>
+                <p>Staff ID: 2024650528 | Password: rayyan</p>
+                <p>Staff ID: 2024477476 | Password: adli</p>
+            </div>
+
+        </form>
+    </section>
+
+
+    
+<!-- =========================
+     CUSTOMER SHOPPING PAGE
+========================== -->
+<section id="customer-page" class="hidden">
+
+    <!-- CUSTOMER HEADER -->
+    <div class="customer-header">
+
+        <div>
+            <p class="customer-tagline">WELCOME TO HEALORA</p>
+
+            <div class="brand">
+                Healora<span class="dot">.</span>
+                <span class="light">Pharmacy</span>
+            </div>
+
+            <h1>Your Health, Our Priority.</h1>
+
+            <p class="customer-intro">
+                Find your everyday healthcare essentials
+                and wellness products in one place.
+            </p>
+        </div>
+
+        <div class="customer-header-right">
+
+    <div class="header-buttons">
+
+    <button
+        type="button"
+        class="back-home-btn"
+        onclick="goHome()"
+    >
+        ← Dashboard
+    </button>
+
+    <button
+        type="button"
+        class="back-home-btn"
+        onclick="openLocation()"
+    >
+        Store Location
+    </button>
+
+</div>
+
+            <div class="customer-clock">
+                <div id="customer-live-time">00:00:00</div>
+                <div id="customer-live-date">Loading date...</div>
+                <span>MALAYSIA TIME</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+   
+    <!-- PRODUCT CATEGORIES -->
+    <div class="shop-categories">
+
+        <h2>Shop by Category</h2>
+        <p>Choose a category to explore our products.</p>
+
+        <div class="category-buttons">
+
+            <button type="button" onclick="filterProducts('All')">
+                All Products
+            </button>
+
+            <button type="button" onclick="filterProducts('Supplements')">
+                Supplements
+            </button>
+
+            <button type="button" onclick="filterProducts('Skin Care')">
+                Skin Care
+            </button>
+
+            <button type="button" onclick="filterProducts('Food & Beverage')">
+                Food & Beverage
+            </button>
+
+            <button type="button" onclick="filterProducts('Personal Care')">
+                Personal Care
+            </button>
+
+            <button type="button" onclick="filterProducts('Mom & Baby')">
+                Mom & Baby
+            </button>
+
+            <button type="button" onclick="filterProducts('Medical Supplies')">
+                Medical Supplies
+            </button>
+
+        </div>
+    </div>
+
+    <!-- SUBCATEGORY FILTERS -->
+    <div class="subcategory-section" id="subcategory-section">
+
+        <h3>Browse by Type</h3>
+
+        <div class="subcategory-buttons" id="subcategory-buttons">
+        </div>
+
+    </div>
+
+    <!-- PRODUCTS -->
+    <h2>Our Products</h2>
+
+    <div
+        class="customer-products"
+        id="customer-medicines"
+    ></div>
+
+    <!-- SHOPPING CART -->
+    <div class="customer-cart">
+
+        <h2>Your Shopping Cart</h2>
+
+        <div id="customer-cart-items">
+            <p>Your cart is empty.</p>
+        </div>
+
+        <div class="total-row">
+            <span>Total</span>
+            <b id="customer-total">RM 0.00</b>
+        </div>
+
+        <button
+            type="button"
+            onclick="showCustomerCheckout()"
+        >
+            Proceed to Checkout →
+        </button>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     STORE LOCATION PAGE
+========================== -->
+<section id="location-page" class="hidden">
+
+    <!-- LOCATION HEADER -->
+    <div class="location-hero">
+
+        <div class="location-hero-content">
+            <p class="location-tag">HEALORA PHARMACY</p>
+
+            <h1>Find Our Store</h1>
+
+            <p>
+                Visit us at Healora. Pharmacy (Drive Thru),
+                Kuching, Sarawak. We look forward to welcoming you!
+            </p>
+        </div>
+
+        <button
+            type="button"
+            class="location-back-btn"
+            onclick="openCustomer()"
+        >
+            ← Back to Shopping
+        </button>
+
+    </div>
+
+
+    <!-- STORE INFORMATION -->
+    <div class="location-main">
+
+        <div class="location-heading">
+            <p>VISIT US</p>
+            <h2>Our Store Information</h2>
+        </div>
+
+        <div class="location-info-grid">
+
+            <!-- ADDRESS CARD -->
+            <div class="location-card">
+
+                <div class="location-icon">📍</div>
+
+                <h3>Store Address</h3>
+
+                <h4>Healora. Pharmacy (Drive Thru)</h4>
+
+                <p>
+                    Ground Floor, Lot 16564, Block 11,
+                    Muara Tebas Land District, Jalan Canna,
+                    off Jalan Tabuan, 93350 Kuching, Sarawak.
+                </p>
+
+                <a
+                    href="https://www.google.com/maps/search/?api=1&query=BIG+Pharmacy+TT3+Drive+Thru+Kuching+Sarawak"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="location-directions-btn"
+                >
+                    Get Directions ↗
+                </a>
+
+            </div>
+
+
+            <!-- OPENING HOURS CARD -->
+            <div class="location-card">
+
+                <div class="location-icon">🕒</div>
+
+                <h3>Opening Hours</h3>
+
+                <div class="opening-hours-row">
+                    <span>Monday – Sunday</span>
+                    <strong>10:00 AM – 10:00 PM</strong>
+                </div>
+
+                <div class="opening-hours-row">
+                    <span>Public Holidays</span>
+                    <strong class="closed-label">Closed</strong>
+                </div>
+
+                <p class="hours-note">
+                    We welcome customers daily, except on public holidays.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- GOOGLE MAP -->
+        <div class="location-map-section">
+
+            <div class="location-heading">
+                <p>FIND US HERE</p>
+                <h2>Our Location on the Map</h2>
+            </div>
+
+            <div class="location-map">
+                <iframe
+                    src="https://www.google.com/maps?q=BIG+Pharmacy+TT3+Drive+Thru+Kuching+Sarawak&output=embed"
+                    width="100%"
+                    height="380"
+                    style="border:0;"
+                    loading="lazy"
+                    allowfullscreen
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="BIG Pharmacy TT3 Kuching Map">
+                </iframe>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- =========================
+         CUSTOMER CHECKOUT
+    ========================== -->
+    <section id="customer-checkout" class="hidden">
+
+        <h1>Checkout</h1>
+        <p>Complete your details to confirm your order.</p>
+
+        <div class="checkout-box">
+
+            <h2>Customer Information</h2>
+
+            <label for="buyer-name">Full Name</label>
+            <input
+                type="text"
+                id="buyer-name"
+                placeholder="Enter your full name"
+            >
+
+            <label for="buyer-phone">Phone Number</label>
+            <input
+                type="tel"
+                id="buyer-phone"
+                placeholder="Enter your phone number"
+            >
+            <label for="buyer-address">Delivery Address</label>
+<textarea
+    id="buyer-address"
+    placeholder="Enter your full delivery address"
+    rows="3"
+></textarea>
+            <h2>Payment Method</h2>
+
+            <div class="customer-payment">
+
+                <label>
+                    <input
+                        type="radio"
+                        name="customer-payment"
+                        value="Cash"
+                        checked
+                    >
+                    Cash
+                </label>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="customer-payment"
+                        value="Card"
+                    >
+                    Card
+                </label>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="customer-payment"
+                        value="QR Payment"
+                    >
+                    QR Payment
+                </label>
+
+            </div>
+
+            <h2>Order Total</h2>
+            <h2>Order Summary</h2>
+
+<p>Delivery Fee: RM 5.00</p>
+
+<h3>Total: <span id="checkout-total">RM 0.00</span></h3>
+
+            <button
+                type="button"
+                onclick="confirmCustomerOrder()"
+            >
+                Confirm Order
+            </button>
+
+            <button
+                type="button"
+                onclick="backToCustomerCart()"
+            >
+                ← Back to Shopping
+            </button>
+
+        </div>
+
+    </section>
+   
+<!-- CUSTOMER RECEIPT -->
+<section id="customer-receipt-page" class="hidden">
+
+    <div class="customer-receipt" id="customer-receipt">
+    </div>
+
+    <div class="receipt-buttons">
+        <button type="button" onclick="window.print()">
+            Print Receipt
+        </button>
+
+        <button type="button" onclick="closeCustomerReceipt()">
+            Back to Shopping
+        </button>
+    </div>
+
+</section>
+
+
+    
+<!-- STAFF INVENTORY DASHBOARD -->
+<section id="app-page" class="hidden">
+
+    <header class="top-bar">
+        <div class="brand">
+            Healora<span class="dot">.</span>
+            <span class="light">Pharmacy</span>
+        </div>
+
+        <div class="top-right">
+            <span>Hi, <b id="staff-name"></b></span>
+            <button class="logout-btn" onclick="logout()">Log out</button>
+        </div>
+    </header>
+
+    <div class="inventory-main">
+
+        <h1>Medicine Inventory</h1>
+        <p>Check available medicines and update stock quantities.</p>
+
+        <div class="tools">
+            <input
+                type="text"
+                id="search"
+                placeholder="Search medicine..."
+            >
+
+           <select id="filter">
+    <option value="">All categories</option>
+</select>
+        </div>
+
+        <div id="med-list"></div>
+
+        <p class="empty hidden" id="no-result">
+            No medicine found.
+        </p>
+
+        <button type="button" class="back-home-btn"
+                onclick="goHome()">
+            ← Back to Dashboard
+        </button>
+
+    </div>
+
+</section>         
+
+    <!-- =========================
+         STAFF RECEIPT
+    ========================== -->
+    <section id="receipt-page" class="hidden">
+
+        <div>
+
+            <div class="receipt" id="receipt"></div>
+
+            <div class="receipt-buttons">
+
+                <button
+                    type="button"
+                    class="btn-print"
+                    onclick="window.print()"
+                >
+                    Print Receipt
+                </button>
+
+                <button
+                    type="button"
+                    class="btn-new"
+                    onclick="newOrder()"
+                >
+                    New Order
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+<!-- BIG PHARMACY CREDIT -->
+<footer class="site-footer">
+
+    <h2>Healora Pharmacy.</h2>
+
+    <p>
+        Product information and references
+        acknowledged from BIG Pharmacy Malaysia.
+    </p>
+
+    <div class="social-links">
+
+        <a href="https://www.facebook.com/bigpharmacymy/"
+           target="_blank" rel="noopener noreferrer">
+            Facebook
+        </a>
+
+        <a href="https://www.instagram.com/bigpharmacymy/"
+           target="_blank" rel="noopener noreferrer">
+            Instagram
+        </a>
+
+        <a href="https://www.tiktok.com/@bigpharmacymy"
+           target="_blank" rel="noopener noreferrer">
+            TikTok
+        </a>
+
+        <a href="https://bigpharmacy.com.my/"
+           target="_blank" rel="noopener noreferrer">
+            Official Website
+        </a>
+
+    </div>
+
+    <p class="credit-note">
+        BIG Pharmacy is acknowledged as a reference source.
+        Healora Pharmacy are developed by Ahmed Fathi, Adli Afsar, Debby Helena and Marsya Maisarah.
+        this is just an academic project and is not affiliated with BIG Pharmacy.
+    </p>
+
+    <p class="copyright">
+        © 2026 Healora Pharmacy | Academic Project for IMD318
+    </p>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
